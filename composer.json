@@ -1,0 +1,20 @@
+{
+    "name": "mbozek/magento2-module-api-logger",
+    "description": "Magento 2 module to save simple logs from api",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "MIT"
+    ],
+    "require": {
+        "php": ">=8.2.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MBk\\ApiLogger\\": ""
+        }
+    }
+}

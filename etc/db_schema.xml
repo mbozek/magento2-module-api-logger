@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="api_logs" resource="default" engine="innodb" comment="Api Logs Table">
+        <column xsi:type="int" name="log_id" unsigned="false" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="endpoint_url" nullable="false" length="255" comment="Endpoint Url"/>
+        <column xsi:type="varchar" name="method" nullable="false" length="10" comment="Method"/>
+        <column xsi:type="varchar" name="client_ip" nullable="false" length="255" comment="Client IP"/>
+        <column xsi:type="varchar" name="detail_file_path" nullable="false" length="255" comment="Log detail file path"/>
+        <column xsi:type="varchar" name="exception" nullable="false" length="255" comment="API call exception"/>
+        <column xsi:type="timestamp" name="log_date" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Log date"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <index referenceId="API_ENDPOINT_URL" indexType="btree">
+            <column name="endpoint_url"/>
+        </index>
+    </table>
+</schema>
